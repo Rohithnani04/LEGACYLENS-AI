@@ -1,0 +1,330 @@
+/* Mermaid Diagram Styles - Consolidated from multiple files */
+
+/* Wrapper for diagram and controls */
+.mermaid-diagram-wrapper {
+  width: 100%;
+  position: relative;
+}
+
+/* Architecture diagram shell - used in ArchitectureBlueprint */
+.architecture-diagram-shell {
+  width: 100%;
+  margin: 2rem 0;
+}
+
+/* Mermaid diagram container - ALWAYS light theme */
+.mermaid-diagram {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #ffffff !important;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: auto;
+  position: relative;
+  max-height: 600px;
+}
+
+.mermaid-diagram-container {
+  display: inline-block;
+  min-width: min-content;
+  transform-origin: top left;
+  transition: transform 0.2s ease;
+}
+
+.mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Fix label alignment in Mermaid diagrams */
+.mermaid-diagram svg .label text {
+  text-anchor: middle !important;
+  dominant-baseline: middle !important;
+}
+
+.mermaid-diagram svg foreignObject div {
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+/* Zoom controls */
+.mermaid-zoom-controls {
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+  padding: 0.5rem;
+  background: #f4f4f4;
+  border-radius: 6px;
+  align-items: center;
+}
+
+.mermaid-zoom-btn {
+  background: #ffffff;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  padding: 0.5rem 0.75rem;
+  cursor: pointer;
+  font-size: 1rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  min-width: 36px;
+  height: 36px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.mermaid-zoom-btn:hover:not(:disabled) {
+  background: #e0e0e0;
+  border-color: #c6c6c6;
+}
+
+.mermaid-zoom-btn:active:not(:disabled) {
+  background: #c6c6c6;
+}
+
+.mermaid-zoom-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.mermaid-zoom-display {
+  min-width: 60px;
+  font-size: 0.875rem;
+}
+
+.mermaid-download-btn {
+  background: #0f62fe;
+  color: #ffffff;
+  border: none;
+  border-radius: 4px;
+  padding: 0.5rem 1rem;
+  cursor: pointer;
+  font-size: 0.875rem;
+  font-weight: 500;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin-left: auto;
+  height: 36px;
+  line-height: 1;
+}
+
+.mermaid-download-btn:hover {
+  background: #0353e9;
+}
+
+.mermaid-download-btn:active {
+  background: #002d9c;
+}
+
+.mermaid-download-btn span:first-child {
+  font-size: 1.125rem;
+  line-height: 1;
+}
+
+/* Loading and error states */
+.mermaid-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  background: #ffffff;
+  color: #161616;
+}
+
+.mermaid-error {
+  padding: 1.5rem;
+  background: #fff1f1;
+  border: 1px solid #da1e28;
+  border-radius: 8px;
+  color: #da1e28;
+}
+
+.mermaid-error p {
+  margin: 0 0 0.5rem;
+}
+
+.mermaid-error strong {
+  font-weight: 600;
+}
+
+.mermaid-error details {
+  margin-top: 1rem;
+}
+
+.mermaid-error summary {
+  cursor: pointer;
+  font-weight: 500;
+  margin-bottom: 0.5rem;
+}
+
+.mermaid-error pre {
+  background: #fff;
+  padding: 1rem;
+  border-radius: 4px;
+  overflow-x: auto;
+  font-size: 0.875rem;
+  margin-top: 0.5rem;
+}
+
+/* Dark mode - Mermaid always uses light theme */
+@media (prefers-color-scheme: dark) {
+  .mermaid-diagram {
+    background: #ffffff !important;
+    border-color: #e0e0e0 !important;
+  }
+  
+  .mermaid-loading {
+    background: #ffffff !important;
+    color: #161616 !important;
+  }
+  
+  .mermaid-error {
+    background: #fff1f1 !important;
+    border-color: #da1e28 !important;
+    color: #da1e28 !important;
+  }
+  
+  .mermaid-error pre {
+    background: #ffffff !important;
+    color: #161616 !important;
+  }
+  
+  .mermaid-zoom-controls {
+    background: #f4f4f4 !important;
+  }
+  
+  .mermaid-zoom-btn {
+    background: #ffffff !important;
+    color: #161616 !important;
+    border-color: #e0e0e0 !important;
+  }
+  
+  .mermaid-zoom-btn:hover:not(:disabled) {
+    background: #e0e0e0 !important;
+  }
+  
+  .mermaid-download-btn {
+    background: #0f62fe !important;
+    color: #ffffff !important;
+  }
+  
+  .mermaid-download-btn:hover {
+    background: #0353e9 !important;
+  }
+}
+
+/* Architecture-specific styles */
+.architecture-mermaid-container {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+}
+
+.architecture-mermaid-container .mermaid-diagram-wrapper {
+  width: 100%;
+}
+
+.architecture-mermaid-container .mermaid-diagram {
+  margin: 2rem 0;
+  padding: 1.5rem;
+  background: #ffffff !important;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  overflow: auto;
+  position: relative;
+}
+
+.architecture-mermaid-container .mermaid-diagram-container {
+  display: inline-block;
+  min-width: min-content;
+  transform-origin: top left;
+  transition: transform 0.2s ease;
+}
+
+.architecture-mermaid-container .mermaid-diagram svg {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.architecture-mermaid-container .mermaid-diagram svg .label text {
+  text-anchor: middle !important;
+  dominant-baseline: middle !important;
+}
+
+/* Mermaid diagram node styling */
+.architecture-mermaid-container .node rect,
+.architecture-mermaid-container .node polygon,
+.architecture-mermaid-container .node circle,
+.architecture-mermaid-container .node ellipse {
+  min-width: 400px !important;
+  rx: 5;
+  ry: 5;
+}
+
+.architecture-mermaid-container .nodeLabel {
+  min-width: 380px !important;
+  max-width: 500px !important;
+  padding: 15px 20px !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  text-align: center !important;
+  line-height: 1.4 !important;
+}
+
+.architecture-mermaid-container .label {
+  min-width: 380px !important;
+  max-width: 500px !important;
+  padding: 15px 20px !important;
+  white-space: normal !important;
+  word-wrap: break-word !important;
+  overflow-wrap: break-word !important;
+  text-align: center !important;
+  line-height: 1.4 !important;
+}
+
+.architecture-mermaid-container .label foreignObject {
+  height: 100% !important;
+}
+
+.architecture-mermaid-container .label > div {
+  display: table !important;
+  width: 100% !important;
+  height: 100% !important;
+}
+
+.architecture-mermaid-container .label > div > span {
+  display: table-cell !important;
+  vertical-align: middle !important;
+}
+
+.architecture-mermaid-container foreignObject {
+  overflow: visible !important;
+}
+
+.architecture-mermaid-container svg foreignObject div {
+  text-align: center !important;
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+}
+
+.architecture-mermaid-container foreignObject > div {
+  vertical-align: middle !important;
+}
+
+.architecture-mermaid-container .labelText {
+  white-space: normal !important;
+  word-wrap: break-word !important;
+}
+
+/* Made with Bob */

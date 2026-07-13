@@ -1,0 +1,391 @@
+/* Graph Visualization Styles */
+
+.graphContainer {
+  width: 100%;
+  height: calc(100vh - 200px);
+  min-height: 600px;
+  position: relative;
+  background-color: var(--cds-layer-01);
+  border: 1px solid var(--cds-border-subtle-01);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.graphSvg {
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+}
+
+.graphSvg:active {
+  cursor: grabbing;
+}
+
+/* Node styles */
+.node {
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+.node:hover {
+  opacity: 0.8;
+}
+
+.nodeCircle {
+  stroke: var(--cds-layer-01);
+  stroke-width: 2px;
+  transition: stroke-width 0.2s;
+}
+
+.node:hover .nodeCircle {
+  stroke-width: 3px;
+}
+
+.nodeSelected .nodeCircle {
+  stroke: var(--cds-focus);
+  stroke-width: 3px;
+}
+
+.nodeLabel {
+  font-size: 11px;
+  font-family: 'IBM Plex Sans', sans-serif;
+  fill: var(--cds-text-primary);
+  pointer-events: none;
+  user-select: none;
+}
+
+.nodeHighlighted {
+  opacity: 1 !important;
+}
+
+.nodeDimmed {
+  opacity: 0.2;
+}
+
+/* Edge styles */
+.link {
+  stroke-width: 1.5px;
+  fill: none;
+  transition: stroke-width 0.2s, opacity 0.2s;
+}
+
+.link:hover {
+  stroke-width: 2.5px;
+}
+
+.linkHighlighted {
+  stroke-width: 2.5px;
+  opacity: 1 !important;
+}
+
+.linkDimmed {
+  opacity: 0.1;
+}
+
+.linkArrow {
+  fill: var(--cds-text-secondary);
+}
+
+/* Controls panel */
+.controlsPanel {
+  position: absolute;
+  top: 16px;
+  right: 16px;
+  background: var(--cds-layer-01);
+  border: 1px solid var(--cds-border-subtle-01);
+  border-radius: 4px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  max-width: 300px;
+}
+
+.controlsTitle {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--cds-text-primary);
+}
+
+.controlGroup {
+  margin-bottom: 16px;
+}
+
+.controlGroup:last-child {
+  margin-bottom: 0;
+}
+
+.controlLabel {
+  display: block;
+  font-size: 12px;
+  font-weight: 500;
+  margin-bottom: 8px;
+  color: var(--cds-text-secondary);
+}
+
+.filterCheckboxes {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.searchInput {
+  width: 100%;
+}
+
+.zoomButtons {
+  display: flex;
+  gap: 8px;
+}
+
+/* Legend */
+.legend {
+  position: absolute;
+  bottom: 16px;
+  left: 16px;
+  background: var(--cds-layer-01);
+  border: 1px solid var(--cds-border-subtle-01);
+  border-radius: 4px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+}
+
+.legendTitle {
+  font-size: 14px;
+  font-weight: 600;
+  margin-bottom: 12px;
+  color: var(--cds-text-primary);
+}
+
+.legendItems {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.legendItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+  color: var(--cds-text-secondary);
+}
+
+.legendColor {
+  width: 16px;
+  height: 16px;
+  border-radius: 50%;
+  border: 2px solid var(--cds-layer-01);
+}
+
+.legendLine {
+  width: 24px;
+  height: 2px;
+  background: var(--cds-text-secondary);
+}
+
+.legendLineDashed {
+  background: repeating-linear-gradient(
+    to right,
+    var(--cds-text-secondary) 0,
+    var(--cds-text-secondary) 4px,
+    transparent 4px,
+    transparent 8px
+  );
+}
+
+.legendLineDotted {
+  background: repeating-linear-gradient(
+    to right,
+    var(--cds-text-secondary) 0,
+    var(--cds-text-secondary) 2px,
+    transparent 2px,
+    transparent 4px
+  );
+}
+
+/* Node details panel */
+.detailsPanel {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  background: var(--cds-layer-01);
+  border: 1px solid var(--cds-border-subtle-01);
+  border-radius: 4px;
+  padding: 16px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1);
+  z-index: 10;
+  max-width: 350px;
+  max-height: calc(100vh - 250px);
+  overflow-y: auto;
+}
+
+.detailsHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 12px;
+}
+
+.detailsTitle {
+  font-size: 16px;
+  font-weight: 600;
+  color: var(--cds-text-primary);
+  word-break: break-word;
+}
+
+.detailsClose {
+  cursor: pointer;
+  padding: 4px;
+  border-radius: 4px;
+  transition: background-color 0.2s;
+}
+
+.detailsClose:hover {
+  background-color: var(--cds-layer-hover-01);
+}
+
+.detailsSection {
+  margin-bottom: 16px;
+}
+
+.detailsSection:last-child {
+  margin-bottom: 0;
+}
+
+.detailsSectionTitle {
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--cds-text-secondary);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.detailsProperty {
+  display: flex;
+  justify-content: space-between;
+  padding: 4px 0;
+  font-size: 13px;
+  border-bottom: 1px solid var(--cds-border-subtle-01);
+}
+
+.detailsProperty:last-child {
+  border-bottom: none;
+}
+
+.detailsPropertyLabel {
+  color: var(--cds-text-secondary);
+  font-weight: 500;
+}
+
+.detailsPropertyValue {
+  color: var(--cds-text-primary);
+  text-align: right;
+}
+
+.connectionsList {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.connectionItem {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 4px 8px;
+  background: var(--cds-layer-02);
+  border-radius: 4px;
+  font-size: 12px;
+  color: var(--cds-text-primary);
+}
+
+.connectionType {
+  font-size: 10px;
+  color: var(--cds-text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Loading state */
+.loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--cds-text-secondary);
+}
+
+/* Empty state */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  color: var(--cds-text-secondary);
+  text-align: center;
+  padding: 32px;
+}
+
+.emptyIcon {
+  font-size: 48px;
+  margin-bottom: 16px;
+  opacity: 0.5;
+}
+
+.emptyTitle {
+  font-size: 18px;
+  font-weight: 600;
+  margin-bottom: 8px;
+  color: var(--cds-text-primary);
+}
+
+.emptyDescription {
+  font-size: 14px;
+  max-width: 400px;
+}
+
+/* Tooltip */
+.tooltip {
+  position: absolute;
+  background: var(--cds-layer-01);
+  border: 1px solid var(--cds-border-subtle-01);
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 12px;
+  color: var(--cds-text-primary);
+  pointer-events: none;
+  z-index: 100;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.15);
+  white-space: nowrap;
+}
+
+/* Export button */
+.exportButton {
+  position: absolute;
+  bottom: 16px;
+  right: 16px;
+  z-index: 10;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .controlsPanel {
+    max-width: 250px;
+    padding: 12px;
+  }
+
+  .detailsPanel {
+    max-width: 280px;
+    padding: 12px;
+  }
+
+  .legend {
+    padding: 12px;
+  }
+}
+
+/* Made with Bob */

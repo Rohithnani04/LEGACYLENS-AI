@@ -1,0 +1,9 @@
+/* File Details Modal Styles */
+:root {
+  --modal-max-height: 85vh;
+}
+
+/* Import consolidated Mermaid diagram styles */
+@import './mermaid-diagram.css';
+
+/* Made with Bob */
